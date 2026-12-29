@@ -1,32 +1,50 @@
-# RootLine (rl)
+# RootLine
 
-A minimal system monitoring and control utility written in Rust.
+**A lightweight Linux diagnostics and automation CLI written in Rust.**
 
-Designed as a lightweight alternative to traditional task managers and tools like `htop`, providing a unified CLI interface for inspecting system state and running diagnostics.
+RootLine aims to provide a unified command-line interface for system inspection and everyday administration tasks.
 
-It exposes a simple command-based interface for accessing CPU, memory, network, and process information in a structured and fast way, optimized for Linux environments and DevOps workflows.
+> **Status:** Work in progress (v0.1.0). CPU, memory and process monitoring are planned; they are not yet available as CLI commands.
 
-Focused on performance, minimal overhead, and direct access to system-level metrics without external dependencies.
+---
 
-# WIP!!!
+## Commands
 
-## How to Run
+| Command | Description |
+| :--- | :--- |
+| `help [command]` | Display the built-in help |
+| `ip` | Display local and public IP addresses |
+| `git push` | Stage, commit and push changes in the current Git repository |
 
-```
+The `ip` command uses network access to determine the public IP address. The Git helper runs `git add .`, `git commit` and `git push`; use it only when you intend to stage and publish the current changes.
+
+## Build and run
+
+Requires Rust and Cargo. Git is required for the Git helper.
+
+```sh
 git clone https://github.com/secr1t/RootLine.git
+cd RootLine
 cargo build --release
 ```
 
-## How to Use
+Run commands during development:
 
-The utility provides various commands that make working with Linux systems easier.
-
-RootLine has easy to use syntax
-
-```
-rl [command] [arg1] [arg2]
+```sh
+cargo run -- help
+cargo run -- ip
 ```
 
-The utility provides various commands that make working with Linux systems easier.
+The intended command syntax is:
 
+```text
+rl <command> [subcommand] [args...]
+```
 
+The current Cargo build produces `target/release/RootLine`.
+
+## Roadmap
+
+- CPU, memory and process inspection.
+- Additional system and network diagnostics.
+- A unified, minimal command interface.
